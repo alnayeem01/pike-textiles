@@ -62,3 +62,51 @@ This document records all user prompts given to the AI coding assistant througho
   > Research and Knowledge Exchange Directorate
   > University of Suffolk
   > Postal: Neptune Quay, Ipswich, IP4 1QJ; Tel: +44 (0)1473 338609
+
+---
+
+## Prompt 3
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > we will go for discovery adn requiremtns -- based on the context prof has shared we will gather the ft and nft first analise them as well -- you can seee i have created a product and a engineering folder wehre shoudlwe better keep these requiremnts
+
+---
+
+## Prompt 4
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > lets document them in product folder in two separe md file on for ft and one for nft
+
+---
+
+## Prompt 5
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > hi --- we need do reivison here lets try to keep focus to stay withgin the requiremtns sent by prof and stay wihtign it -- form nft tell me whcih ones we should keep, shorten or remove
+
+---
+
+## Prompt 6
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > yes update it
+
+---
+
+## Prompt 7
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > now the functionalr requirments lets revise them based on the requiremtns shared by prof
+
+---
+
+## Prompt 8
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > yes u[date it
