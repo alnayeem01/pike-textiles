@@ -400,3 +400,30 @@ This document records all user prompts given to the AI coding assistant througho
 - **Tool:** Grok CLI + VS Code
 - **Prompt:**
   > the left picekr make it scrollabel will give better UX
+
+---
+
+## Prompt 42
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > in short is there any other deliverable left to work on other than sending this as a zip to prof
+
+---
+
+## Prompt 43
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > yes lets just setup with my firebase i will host on app hosting
+
+---
+
+## Prompt 44
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > i have setup the porject and connected teh repo form fireabse UI - i have setupt eh staign brnach as for cd --- we will do pr to staging

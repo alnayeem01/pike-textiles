@@ -77,8 +77,8 @@ export const QuoteDesk: FC = () => {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-paper text-ink">
-      <header className="border-b border-ink/10 bg-white/80 pt-[env(safe-area-inset-top)]">
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-paper text-ink md:h-dvh md:overflow-hidden">
+      <header className="shrink-0 border-b border-ink/10 bg-white/80 pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-[max(1rem,env(safe-area-inset-left))] py-4 pr-[max(1rem,env(safe-area-inset-right))] sm:flex-row sm:items-end sm:justify-between sm:py-5">
           <div className="min-w-0">
             <p className="text-xs tracking-[0.14em] text-ink/50 uppercase sm:tracking-[0.18em]">Pike Textiles</p>
@@ -94,8 +94,8 @@ export const QuoteDesk: FC = () => {
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-6xl gap-4 px-[max(1rem,env(safe-area-inset-left))] pt-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:gap-6 sm:pt-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div className="min-w-0 md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] md:self-start md:overflow-y-auto md:overscroll-y-contain">
+      <main className="mx-auto grid w-full max-w-6xl gap-4 px-[max(1rem,env(safe-area-inset-left))] pt-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:gap-6 sm:pt-6 md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:overflow-hidden lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <div className="min-h-0 min-w-0 md:overflow-y-auto md:overscroll-y-contain">
           <JobForm
             options={options}
             values={job}
@@ -107,7 +107,7 @@ export const QuoteDesk: FC = () => {
           />
         </div>
 
-        <section className="min-w-0 space-y-4" aria-live="polite">
+        <section className="min-h-0 min-w-0 space-y-4 md:overflow-y-auto md:overscroll-y-contain" aria-live="polite">
           <ChecksPanel ready={Boolean(quote)} errors={errors} warnings={warnings} />
           <div className="grid min-w-0 gap-4 xl:grid-cols-2">
             <InternalCostPanel

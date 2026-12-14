@@ -16,7 +16,7 @@ Because the prototype focuses on the designer UI screen and clean separation of 
   - **Rule Engine:** Validates constraints (e.g., max distinct swatches per sample book, option compatibility, lead-time/rush rules, margin guardrails).
   - **Costing Engine:** Calculates material cost, job complexity, worker time, machine time, volume scaling, margin, and shipping.
 - **Data client (`src/data/client.ts`):** The screen asks for `GET /api/rate-cards/current` and `GET /api/rules/current`. In this prototype those calls return the saved responses in `src/data/responses/`. At scale the same two functions call the CPQ service.
-- **Hosting:** Static export deployed to **Firebase Hosting**.
+- **Hosting:** Next.js on **Firebase App Hosting**, project `pike-textiles-cpq`, app root `/`.
 
 ---
 
