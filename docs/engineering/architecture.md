@@ -1,7 +1,9 @@
 # System Architecture — Pike Textiles CPQ
 
 **Related:** [Functional Requirements](../product/functional-requirements.md) | [Non-Functional Requirements](../product/non-functional-requirements.md)  
-**Diagram:** *(Excalidraw diagram to be linked here)*
+**Diagrams:**
+- [Production AWS Architecture (`production-architecture.excalidraw`)](./production-architecture.excalidraw)
+- Prototype Architecture *(next)*
 
 ---
 
@@ -18,20 +20,20 @@ Because the prototype focuses on the designer UI screen and clean separation of 
 
 ---
 
-## 2. Production At-Scale Architecture (How It Evolves)
+## 2. Production System Architecture on AWS (At-Scale)
 
-To scale across multiple Pike Textiles designers, admins, and future product lines:
+The diagram is a system view: actors, the web app, one CPQ service, and the two stores. Network detail (VPC, subnets, the load balancer) stays behind the service.
 
-- **Frontend (`Next.js + TypeScript + Tailwind CSS`):** Designer Quoting App + Admin Portal for managing prices and rules.
-- **Backend API (`Node.js / Express + TypeScript`):**
-  - Enforces **Auth & RBAC** (Designers quote within margin limits; Costing Admins update prices/rules; Managers approve exceptions).
-  - Runs the **same TypeScript Rule & Costing Engine** server-side as the single source of truth.
-- **Database (`PostgreSQL`):** Stores versioned costing rate cards, configuration rules (structured tables / JSONB), saved quotes with frozen snapshots, and user roles—managed via PostgreSQL / pgAdmin.
-- **Future Integrations:** Syncs live fabric prices and stock levels from Pike Textiles' ERP/inventory system.
+- **Web app (`Next.js` on `Amplify + CloudFront`):** Designer quoting UI and Costing Admin portal. No prices or rules in the UI.
+- **Auth (`Amazon Cognito`):** `Pike Designer` and `Costing Admin`.
+- **CPQ service (`Express` on `ECS Fargate`, behind an ALB):** The same Rule Engine and Costing Engine, run server-side, plus quote issuance.
+- **PostgreSQL (`RDS`):** One database for versioned rules, costing data, and frozen quotes.
+- **Quote PDFs (`S3`):** Customer-facing documents. Internal margin stays off the PDF.
+- **ERP (future):** Stock and supplier prices sync into the CPQ service, which writes PostgreSQL.
 
 ---
 
 ## 3. Separating Rules & Costing Data from the UI
 
 - **Prototype:** Updating a material price (e.g., Cotton Velvet £/m²) or a rule (e.g., max swatches per book) only edits files in `src/data/`—zero UI code changes.
-- **At Scale:** Data providers swap from reading static JSON to calling the Express API backed by versioned PostgreSQL tables. New quotes pull the latest published version while past quotes stay linked to their original snapshot.
+- **At Scale:** Data providers swap from reading static JSON to calling the Express API backed by versioned **RDS PostgreSQL** tables. New quotes use the latest published version while past quotes stay linked to their frozen snapshot.

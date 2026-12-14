@@ -1,12 +1,19 @@
 /**
- * Reusable Excalidraw v2 JSON diagram builder (zero external dependencies).
+ * Single reusable Excalidraw v2 CLI & builder (zero external dependencies).
  *
- * Run any diagram script using Node 24+ natively (`node tools/my-diagram.ts`)
- * or with `tsx tools/my-diagram.ts`.
+ * Usage:
+ *   1) Pipe a declarative JSON spec via stdin:
+ *        node tools/excalidraw.ts --out docs/engineering/my-diagram.excalidraw <<'JSON'
+ *        { "title": "...", "containers": [...], "boxes": [...], "texts": [...], "arrows": [...] }
+ *        JSON
+ *
+ *   2) Or pass a JSON spec file:
+ *        node tools/excalidraw.ts spec.json docs/engineering/my-diagram.excalidraw
  */
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export type ColorPreset =
   | "slate"
@@ -53,6 +60,7 @@ export interface ExcalidrawElement {
   opacity: number;
   groupIds: string[];
   frameId: string | null;
+  index: string;
   roundness: { type: number } | null;
   seed: number;
   version: number;
@@ -62,16 +70,15 @@ export interface ExcalidrawElement {
   updated: number;
   link: string | null;
   locked: boolean;
-  // Text-specific fields
   text?: string;
   fontSize?: number;
-  fontFamily?: number; // 1 = Virgil (hand-drawn), 2 = Helvetica, 3 = Cascadia
+  fontFamily?: number;
   textAlign?: "left" | "center" | "right";
   verticalAlign?: "top" | "middle" | "bottom";
   containerId?: string | null;
   originalText?: string;
+  autoResize?: boolean;
   lineHeight?: number;
-  // Arrow / line-specific fields
   points?: Array<[number, number]>;
   lastCommittedPoint?: [number, number] | null;
   startBinding?: { elementId: string; focus: number; gap: number } | null;
@@ -87,6 +94,8 @@ export interface ExcalidrawDocument {
   elements: ExcalidrawElement[];
   appState: {
     gridSize: number | null;
+    gridStep?: number;
+    gridModeEnabled?: boolean;
     viewBackgroundColor: string;
   };
   files: Record<string, never>;
@@ -145,6 +154,16 @@ export interface ArrowOptions {
   labelFontSize?: number;
 }
 
+export interface DiagramSpec {
+  backgroundColor?: string;
+  title?: string;
+  subtitle?: string;
+  containers?: ContainerOptions[];
+  boxes?: BoxOptions[];
+  texts?: TextOptions[];
+  arrows?: ArrowOptions[];
+}
+
 interface RectBounds {
   id: string;
   x: number;
@@ -157,6 +176,8 @@ export class ExcalidrawBuilder {
   private elements: ExcalidrawElement[] = [];
   private rects = new Map<string, RectBounds>();
   private counter = 1;
+  private seedCounter = 1;
+  private indexCounter = 0;
   private readonly now = Date.now();
   private readonly backgroundColor: string;
 
@@ -169,8 +190,15 @@ export class ExcalidrawBuilder {
   }
 
   private seed(): number {
-    // Deterministic seed for reproducible diffs in git
-    return 100000 + this.counter * 7919;
+    return 100000 + this.seedCounter++ * 7919;
+  }
+
+  private nextIndex(): string {
+    // Match Excalidraw / pomdtr extension fractional indexes: a0, a1, ... aZ, b0, ...
+    const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    const n = this.indexCounter++;
+    const prefix = String.fromCharCode(97 + Math.floor(n / chars.length)); // a, b, c, ...
+    return `${prefix}${chars[n % chars.length]}`;
   }
 
   private baseElement(
@@ -181,6 +209,7 @@ export class ExcalidrawBuilder {
     width: number,
     height: number
   ): ExcalidrawElement {
+    const s = this.seed();
     return {
       id,
       type,
@@ -198,10 +227,11 @@ export class ExcalidrawBuilder {
       opacity: 100,
       groupIds: [],
       frameId: null,
+      index: this.nextIndex(),
       roundness: type === "rectangle" ? { type: 3 } : null,
-      seed: this.seed(),
+      seed: s,
       version: 1,
-      versionNonce: this.seed() + 17,
+      versionNonce: s + 17,
       isDeleted: false,
       boundElements: [],
       updated: this.now,
@@ -213,18 +243,16 @@ export class ExcalidrawBuilder {
   private estimateTextBox(text: string, fontSize: number): { width: number; height: number } {
     const lines = text.split("\n");
     const longest = Math.max(...lines.map((l) => l.length), 1);
-    const width = Math.ceil(longest * fontSize * 0.58);
-    const height = Math.ceil(lines.length * fontSize * 1.25);
-    return { width, height };
+    return {
+      width: Math.ceil(longest * fontSize * 0.58),
+      height: Math.ceil(lines.length * fontSize * 1.25),
+    };
   }
 
-  /**
-   * Adds a labelled background container / layer frame.
-   */
   addContainer(opts: ContainerOptions): string {
     const id = opts.id ?? this.nextId("container");
     const style = PALETTE[opts.color ?? "slate"];
-    const fontSize = opts.fontSize ?? 16;
+    const fontSize = opts.fontSize ?? 15;
 
     const rect = this.baseElement(id, "rectangle", opts.x, opts.y, opts.width, opts.height);
     rect.strokeColor = style.stroke;
@@ -232,7 +260,7 @@ export class ExcalidrawBuilder {
     rect.strokeStyle = opts.strokeStyle ?? "dashed";
     rect.strokeWidth = 2;
     rect.opacity = 85;
-    rect.boundElements = null;
+    rect.boundElements = [];
 
     this.elements.push(rect);
     this.rects.set(id, { id, x: opts.x, y: opts.y, width: opts.width, height: opts.height });
@@ -250,14 +278,11 @@ export class ExcalidrawBuilder {
     return id;
   }
 
-  /**
-   * Adds a rounded rectangle with bound centered text (dragging moves both together).
-   */
   addBox(opts: BoxOptions): string {
     const id = opts.id ?? this.nextId("box");
     const textId = `${id}_text`;
     const style = PALETTE[opts.color ?? "neutral"];
-    const fontSize = opts.fontSize ?? 15;
+    const fontSize = opts.fontSize ?? 14;
     const fontFamily = opts.fontFamily ?? 2;
 
     const rect = this.baseElement(id, "rectangle", opts.x, opts.y, opts.width, opts.height);
@@ -284,6 +309,7 @@ export class ExcalidrawBuilder {
     textEl.roundness = null;
     textEl.text = opts.label;
     textEl.originalText = opts.label;
+    textEl.autoResize = true;
     textEl.fontSize = fontSize;
     textEl.fontFamily = fontFamily;
     textEl.textAlign = "center";
@@ -296,9 +322,6 @@ export class ExcalidrawBuilder {
     return id;
   }
 
-  /**
-   * Adds standalone text (titles, subtitles, annotations).
-   */
   addText(opts: TextOptions): string {
     const id = opts.id ?? this.nextId("text");
     const fontSize = opts.fontSize ?? 16;
@@ -311,6 +334,7 @@ export class ExcalidrawBuilder {
     textEl.roundness = null;
     textEl.text = opts.text;
     textEl.originalText = opts.text;
+    textEl.autoResize = true;
     textEl.fontSize = fontSize;
     textEl.fontFamily = opts.fontFamily ?? 2;
     textEl.textAlign = opts.textAlign ?? "left";
@@ -341,12 +365,8 @@ export class ExcalidrawBuilder {
     fromSide: AnchorSide,
     toSide: AnchorSide
   ): [Exclude<AnchorSide, "auto">, Exclude<AnchorSide, "auto">] {
-    const fx = from.x + from.width / 2;
-    const fy = from.y + from.height / 2;
-    const tx = to.x + to.width / 2;
-    const ty = to.y + to.height / 2;
-    const dx = tx - fx;
-    const dy = ty - fy;
+    const dx = to.x + to.width / 2 - (from.x + from.width / 2);
+    const dy = to.y + to.height / 2 - (from.y + from.height / 2);
 
     const autoFrom: Exclude<AnchorSide, "auto"> =
       Math.abs(dx) > Math.abs(dy) ? (dx >= 0 ? "right" : "left") : dy >= 0 ? "bottom" : "top";
@@ -356,9 +376,6 @@ export class ExcalidrawBuilder {
     return [fromSide === "auto" ? autoFrom : fromSide, toSide === "auto" ? autoTo : toSide];
   }
 
-  /**
-   * Connects two boxes with a bound arrow and optional centered label.
-   */
   addArrow(opts: ArrowOptions): string {
     const fromBox = this.rects.get(opts.from);
     const toBox = this.rects.get(opts.to);
@@ -379,14 +396,7 @@ export class ExcalidrawBuilder {
     const dx = ex - sx;
     const dy = ey - sy;
 
-    const arrow = this.baseElement(
-      id,
-      "arrow",
-      sx,
-      sy,
-      Math.abs(dx),
-      Math.abs(dy)
-    );
+    const arrow = this.baseElement(id, "arrow", sx, sy, Math.abs(dx), Math.abs(dy));
     arrow.strokeColor = opts.strokeColor ?? "#334155";
     arrow.strokeStyle = opts.strokeStyle ?? "solid";
     arrow.strokeWidth = opts.strokeWidth ?? 2;
@@ -402,7 +412,6 @@ export class ExcalidrawBuilder {
     arrow.endArrowhead = "arrow";
     arrow.boundElements = [];
 
-    // Register arrow binding on connected boxes
     const fromEl = this.elements.find((e) => e.id === fromBox.id);
     const toEl = this.elements.find((e) => e.id === toBox.id);
     if (fromEl?.boundElements) fromEl.boundElements.push({ id, type: "arrow" });
@@ -424,6 +433,7 @@ export class ExcalidrawBuilder {
       labelEl.roundness = null;
       labelEl.text = opts.label;
       labelEl.originalText = opts.label;
+      labelEl.autoResize = true;
       labelEl.fontSize = fontSize;
       labelEl.fontFamily = 2;
       labelEl.textAlign = "center";
@@ -442,10 +452,13 @@ export class ExcalidrawBuilder {
     return {
       type: "excalidraw",
       version: 2,
-      source: "https://excalidraw.com",
+      // Match files saved by the pomdtr Excalidraw VS Code/Cursor extension
+      source: "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
       elements: this.elements,
       appState: {
         gridSize: 20,
+        gridStep: 5,
+        gridModeEnabled: false,
         viewBackgroundColor: this.backgroundColor,
       },
       files: {},
@@ -456,6 +469,60 @@ export class ExcalidrawBuilder {
     const absPath = path.resolve(filePath);
     fs.mkdirSync(path.dirname(absPath), { recursive: true });
     fs.writeFileSync(absPath, JSON.stringify(this.build(), null, 2) + "\n", "utf8");
-    console.log(`Generated Excalidraw diagram: ${absPath}`);
+    console.log(`Generated Excalidraw diagram: ${absPath} (${this.elements.length} elements)`);
   }
+}
+
+export function buildFromSpec(spec: DiagramSpec): ExcalidrawBuilder {
+  const builder = new ExcalidrawBuilder({ backgroundColor: spec.backgroundColor });
+  if (spec.title) {
+    builder.addText({ x: 40, y: 22, text: spec.title, fontSize: 24, color: "#0f172a" });
+  }
+  if (spec.subtitle) {
+    builder.addText({ x: 40, y: 56, text: spec.subtitle, fontSize: 14, color: "#475569" });
+  }
+  for (const c of spec.containers ?? []) builder.addContainer(c);
+  for (const box of spec.boxes ?? []) builder.addBox(box);
+  for (const t of spec.texts ?? []) builder.addText(t);
+  for (const a of spec.arrows ?? []) builder.addArrow(a);
+  return builder;
+}
+
+// ---------------------------------------------------------------------------
+// CLI entrypoint — lets us draw ANY .excalidraw diagram without writing extra .ts files
+// ---------------------------------------------------------------------------
+function runCli(): void {
+  const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h") || args.length === 0) {
+    console.log(
+      [
+        "Usage:",
+        "  node tools/excalidraw.ts --out <output.excalidraw>  (reads JSON spec from stdin)",
+        "  node tools/excalidraw.ts <spec.json> <output.excalidraw>",
+      ].join("\n")
+    );
+    return;
+  }
+
+  let specRaw: string;
+  let outFile: string;
+
+  const outIdx = args.indexOf("--out");
+  if (outIdx !== -1 && args[outIdx + 1]) {
+    outFile = args[outIdx + 1];
+    specRaw = fs.readFileSync(0, "utf8");
+  } else if (args.length >= 2) {
+    specRaw = fs.readFileSync(path.resolve(args[0]), "utf8");
+    outFile = args[1];
+  } else {
+    throw new Error("Expected `--out <output.excalidraw>` (with stdin) or `<spec.json> <output.excalidraw>`.");
+  }
+
+  const spec = JSON.parse(specRaw) as DiagramSpec;
+  buildFromSpec(spec).save(outFile);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  runCli();
 }

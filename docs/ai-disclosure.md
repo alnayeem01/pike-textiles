@@ -145,3 +145,123 @@ This document records all user prompts given to the AI coding assistant througho
 - **Date:** 2026-12-12
 - **Prompt:**
   > 1. first create a tools foolder and weirte code in .ts so later on we can create any excalidraw disgram easily in this codebase 2. than we will disciso nadn create .excalidraw for the architecture design
+
+---
+
+## Prompt 13
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > lets do them as separate first let us focus on the original architecture --- lets do the propose architure design with AWS ( here are few tools i sugggest 
+  > 1. Cognito for Auth 
+  > 2. ec2 or serverless containers 
+  > 3. managed sql on ec2 or manged sql service like aurora based on requiremtns 
+  > 4. Website hosting we cna keep on amplify + cloudfront  ) now you porosra a design we will capr on it and thatn we will draw
+
+---
+
+## Prompt 14
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > one small recap on the requiremtns shared does they clearify or requires those roles we are considering
+
+---
+
+## Prompt 15
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > thats fine as we have classified as a shudl have -- ok now lets finalise the design and we cna move forward - 1. rds, ALB would give us proper prod support than again depends on how busy trafffic we woudl expect yes on s3 must have
+
+---
+
+## Prompt 16
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > her i need your refactos - i asked for one helper file for us to draw any .excaldraws is that possibel or we need to write file eay time ?
+
+---
+
+## Prompt 17
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > /Users/alnayeem01/Desktop/projects/pike-textiles/docs/engineering/production-architecture.excalidraw-- i have excalidraw extension but i am not beign able to see the excalidraw
+
+---
+
+## Prompt 18
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > [TypeScript diagnostics on tools/excalidraw.ts: Cannot find name 'node:fs', 'node:path', 'node:url', 'process'] fix those iseeu i thnk we need to isnatll those dependencies
+
+---
+
+## Prompt 19
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > i cant see that file still
+
+---
+
+## Prompt 20
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > also the svg not visible
+
+---
+
+## Prompt 21
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > undo the pages you jhave and new code -- clear it up -- find the root cause why our .excalidraw no trunnign is it beacue of enironemtn seutp maybe -- noramlly i have it inside my express or djanogo codebase
+
+---
+
+## Prompt 22
+
+- **Date:** 2026-12-14
+- **Prompt:**
+  > found the isseu this is just the curosr app not runnign it i have tested all oher porject as well none was abel to open it see online for any solution for this .excalidraw issue
+
+---
+
+## Prompt 23
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code (session moved from Grok Build)
+- **Prompt:**
+  > /Users/alnayeem01/Desktop/projects/pike-textiles -- we are workign on this folder - let me get the context form grok build - we have moved to grok cli + vs code as .excalidraw was not workin on grok build. [prior session pasted for context — Prompts 1–22] read these prevido chat so yo hav contxt and i will quickly review the design
+
+---
+
+## Prompt 24
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > did read the context about htat you have to log all promt ehre /Users/alnayeem01/Desktop/projects/pike-textiles/docs/ai-disclosure.md  continue to do so form now on adn on emore josn -- help me simply htis design - /Users/alnayeem01/Desktop/projects/pike-textiles/docs/engineering/production-architecture.excalidraw  go thorhg and identify what are the thign we neeed to change alos hwo we cna turn this into a higher level system architecture
+
+---
+
+## Prompt 25
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > yup lets do that
+
+---
+
+## Prompt 26
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > it still loksk same did you really update the file
