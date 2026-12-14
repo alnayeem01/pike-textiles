@@ -110,3 +110,38 @@ This document records all user prompts given to the AI coding assistant througho
 - **Date:** 2026-12-12
 - **Prompt:**
   > yes u[date it
+
+---
+
+## Prompt 9
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > yes i woudl like to move on to desginign architecture -- but let me discuss a little about proejct more so i and you have a clearer picture of what to desing as this for a interview proejct what will be not develop -- for a system like this we need auth/database adn other intigration as well to maek prod ready based on what prof asked -- where will we keep the line and stop implimenting -- keep discussion short and ask question dont make descison based on assumptinos
+
+---
+
+## Prompt 10
+
+- **Date:** 2026-12-12
+- **Prompt (Structured Scope & Architecture Decisions):**
+  > - **Prototype Runtime Architecture:** Frontend-only web app with cleanly decoupled rules/costing engine + JSON data files
+  > - **Production Features Boundary:** Document Auth, DB, Admin UI & ERP integrations in At-Scale Architecture only — do NOT build them
+  > - **Tech Stack:** "as decided that we would only develop the bit prof asked we woudl stay with next.js frontend only other wise we woodl go for express + postgress or mongodb based on data type + next.js and yes i would like to keep all code in typescript and for modenr web deisng lets stay with tailwindCss"
+  > - **Deployment & Packaging:** "the website i will host in my personal firebase thats fine easy to present and as deliverabel like prof asked at the end i will send him a zip of everything"
+
+---
+
+## Prompt 11
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > I need you do the following changed in architecture.md ( frist keep as short as possibel --- keep one bit for the ui protype we will build as prof asked. seodn keep that short as well of an actual architecture.md we will use a  excalidraw go very slow and let us dicsuss as we move rather than you writign thousan of doc  -- here is your taks 1. simplify that @pike-textiles/docs/engineering/architecture.md  file as discuss 2. let us discuss on how you will help me build that excalidraw disgram 3. to clearity remove mongoDB dont metin anywhere let us stick to pgadmin only for now 4. in protype of UI we will from a static data folder as we are not going to develop the backend yet .
+
+---
+
+## Prompt 12
+
+- **Date:** 2026-12-12
+- **Prompt:**
+  > 1. first create a tools foolder and weirte code in .ts so later on we can create any excalidraw disgram easily in this codebase 2. than we will disciso nadn create .excalidraw for the architecture design
