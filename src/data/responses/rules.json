@@ -1,0 +1,75 @@
+{
+  "method": "GET",
+  "path": "/api/rules/current",
+  "status": 200,
+  "body": {
+    "version": "rules.v1",
+    "bindingLimits": {
+      "waterfall-card": {
+        "10x10": 24,
+        "15x15": 12
+      },
+      "ring-bound": {
+        "10x10": 40,
+        "15x15": 24
+      },
+      "hardcover": {
+        "10x10": 60,
+        "15x15": 36
+      }
+    },
+    "blockedCombinations": [
+      {
+        "edgeId": "overlocked",
+        "materialId": "faux-leather",
+        "message": "Faux leather cannot be overlocked. Choose a straight cut or a pinked edge."
+      }
+    ],
+    "minBooks": 1,
+    "maxBooks": 250,
+    "maxColourways": 80,
+    "brandingMinBooks": 5,
+    "margin": {
+      "defaultPercent": 35,
+      "floorPercent": 20,
+      "ceilingPercent": 65
+    },
+    "leadTime": {
+      "baseProductionDays": 5,
+      "extraDayPerBooks": 10,
+      "mediumExtraDays": 1,
+      "highExtraDays": 2,
+      "minimumProductionDays": 2,
+      "rushSurchargePercent": 15
+    },
+    "complexityTiers": [
+      {
+        "maxScore": 2,
+        "name": "Low",
+        "overheadPercent": 0
+      },
+      {
+        "maxScore": 6,
+        "name": "Medium",
+        "overheadPercent": 8
+      },
+      {
+        "maxScore": 99,
+        "name": "High",
+        "overheadPercent": 15
+      }
+    ],
+    "volumeDiscounts": [
+      {
+        "minBooks": 10,
+        "percent": 5
+      },
+      {
+        "minBooks": 25,
+        "percent": 10
+      }
+    ],
+    "validityDays": 30,
+    "vatPercent": 20
+  }
+}

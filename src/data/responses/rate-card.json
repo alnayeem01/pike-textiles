@@ -1,0 +1,220 @@
+{
+  "method": "GET",
+  "path": "/api/rate-cards/current",
+  "status": 200,
+  "body": {
+    "version": "2026.12-v1",
+    "labourPencePerHour": 2250,
+    "machinePencePerHour": 3500,
+    "fireRetardantPencePerM2": 350,
+    "brandingSetupPence": 4500,
+    "packagingPencePerBook": 80,
+    "packagingGramsPerBook": 40,
+    "materials": [
+      {
+        "id": "cotton-velvet",
+        "label": "Cotton velvet",
+        "pencePerM2": 2800,
+        "gsm": 380,
+        "wasteBasisPoints": 11500
+      },
+      {
+        "id": "woven-linen",
+        "label": "Woven linen",
+        "pencePerM2": 2200,
+        "gsm": 280,
+        "wasteBasisPoints": 11200
+      },
+      {
+        "id": "wool-blend",
+        "label": "Wool blend",
+        "pencePerM2": 3600,
+        "gsm": 450,
+        "wasteBasisPoints": 11800
+      },
+      {
+        "id": "chenille",
+        "label": "Heavy chenille",
+        "pencePerM2": 3200,
+        "gsm": 420,
+        "wasteBasisPoints": 11600
+      },
+      {
+        "id": "faux-leather",
+        "label": "Faux leather",
+        "pencePerM2": 2400,
+        "gsm": 620,
+        "wasteBasisPoints": 10800
+      }
+    ],
+    "swatchSizes": [
+      {
+        "id": "10x10",
+        "label": "10 \u00d7 10 cm",
+        "widthCm": 10,
+        "heightCm": 10
+      },
+      {
+        "id": "15x15",
+        "label": "15 \u00d7 15 cm",
+        "widthCm": 15,
+        "heightCm": 15
+      }
+    ],
+    "edges": [
+      {
+        "id": "straight",
+        "label": "Straight cut",
+        "labourSecondsPerSwatch": 20,
+        "machineSecondsPerSwatch": 0,
+        "complexityPoints": 0
+      },
+      {
+        "id": "pinked",
+        "label": "Pinked",
+        "labourSecondsPerSwatch": 40,
+        "machineSecondsPerSwatch": 25,
+        "complexityPoints": 1
+      },
+      {
+        "id": "overlocked",
+        "label": "Overlocked",
+        "labourSecondsPerSwatch": 50,
+        "machineSecondsPerSwatch": 35,
+        "complexityPoints": 2
+      }
+    ],
+    "bindings": [
+      {
+        "id": "waterfall-card",
+        "label": "Waterfall card",
+        "materialPencePerBook": 450,
+        "weightGrams": 140,
+        "labourSecondsPerBook": 480,
+        "machineSecondsPerBook": 120,
+        "complexityPoints": 0
+      },
+      {
+        "id": "ring-bound",
+        "label": "Ring-bound folder",
+        "materialPencePerBook": 750,
+        "weightGrams": 280,
+        "labourSecondsPerBook": 600,
+        "machineSecondsPerBook": 90,
+        "complexityPoints": 1
+      },
+      {
+        "id": "hardcover",
+        "label": "Hardcover binder",
+        "materialPencePerBook": 1400,
+        "weightGrams": 420,
+        "labourSecondsPerBook": 900,
+        "machineSecondsPerBook": 200,
+        "complexityPoints": 2
+      }
+    ],
+    "shippingZones": [
+      {
+        "id": "uk-mainland",
+        "label": "UK Mainland",
+        "standardDays": 2,
+        "expressDays": 1,
+        "bands": [
+          {
+            "maxGrams": 2000,
+            "standardPence": 850,
+            "expressPence": 1450
+          },
+          {
+            "maxGrams": 5000,
+            "standardPence": 1200,
+            "expressPence": 1950
+          },
+          {
+            "maxGrams": 10000,
+            "standardPence": 1800,
+            "expressPence": 2800
+          }
+        ]
+      },
+      {
+        "id": "uk-remote",
+        "label": "UK Remote",
+        "standardDays": 4,
+        "expressDays": 2,
+        "bands": [
+          {
+            "maxGrams": 2000,
+            "standardPence": 1400,
+            "expressPence": 2200
+          },
+          {
+            "maxGrams": 5000,
+            "standardPence": 1900,
+            "expressPence": 2900
+          },
+          {
+            "maxGrams": 10000,
+            "standardPence": 2600,
+            "expressPence": 3900
+          }
+        ]
+      },
+      {
+        "id": "eu",
+        "label": "EU",
+        "standardDays": 5,
+        "expressDays": 3,
+        "bands": [
+          {
+            "maxGrams": 2000,
+            "standardPence": 1800,
+            "expressPence": 3200
+          },
+          {
+            "maxGrams": 5000,
+            "standardPence": 2600,
+            "expressPence": 4200
+          },
+          {
+            "maxGrams": 10000,
+            "standardPence": 3800,
+            "expressPence": 5600
+          }
+        ]
+      },
+      {
+        "id": "international",
+        "label": "International",
+        "standardDays": 8,
+        "expressDays": 4,
+        "bands": [
+          {
+            "maxGrams": 2000,
+            "standardPence": 2800,
+            "expressPence": 4800
+          },
+          {
+            "maxGrams": 5000,
+            "standardPence": 4200,
+            "expressPence": 6800
+          },
+          {
+            "maxGrams": 10000,
+            "standardPence": 6400,
+            "expressPence": 9200
+          }
+        ]
+      }
+    ],
+    "timings": {
+      "setupSeconds": 1500,
+      "changeoverSecondsPerColourway": 360,
+      "cutLabourSecondsPerSwatch": 30,
+      "cutMachineSecondsPerSwatch": 20,
+      "mountSecondsPerSwatch": 90,
+      "qaSecondsPerBook": 240,
+      "machineChangeoverSecondsPerColourway": 180
+    }
+  }
+}
