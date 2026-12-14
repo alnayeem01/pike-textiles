@@ -1,6 +1,6 @@
 # System Architecture — Pike Textiles CPQ
 
-**Related:** [Functional Requirements](../product/functional-requirements.md) | [Non-Functional Requirements](../product/non-functional-requirements.md)  
+**Related:** [Functional Requirements](../product/functional-requirements.md) | [Non-Functional Requirements](../product/non-functional-requirements.md) | [UI Design](../product/ui-design.md)  
 **Diagrams:**
 - [Production AWS Architecture (`production-architecture.excalidraw`)](./production-architecture.excalidraw)
 - Prototype Architecture *(next)*
@@ -15,7 +15,7 @@ Because the prototype focuses on the designer UI screen and clean separation of 
 - **Domain Engine (`src/domain/` — Pure TypeScript):**
   - **Rule Engine:** Validates constraints (e.g., max distinct swatches per sample book, option compatibility, lead-time/rush rules, margin guardrails).
   - **Costing Engine:** Calculates material cost, job complexity, worker time, machine time, volume scaling, margin, and shipping.
-- **Static Data Folder (`src/data/`):** Holds externalised JSON files for **costing data** (material prices, GSM, labour/machine rates, shipping bands) and **business rules** (swatch limits, complexity weights, rush thresholds).
+- **Data client (`src/data/client.ts`):** The screen asks for `GET /api/rate-cards/current` and `GET /api/rules/current`. In this prototype those calls return the saved responses in `src/data/responses/`. At scale the same two functions call the CPQ service.
 - **Hosting:** Static export deployed to **Firebase Hosting**.
 
 ---

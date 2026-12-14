@@ -265,3 +265,129 @@ This document records all user prompts given to the AI coding assistant througho
 - **Tool:** Grok CLI + VS Code
 - **Prompt:**
   > it still loksk same did you really update the file
+
+---
+
+## Prompt 27
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > as we moved form a older caht do you have the context of the origianl email i got from prof ? yes or no
+
+---
+
+## Prompt 28
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > ok now we have completed the requirenmetn analysis and system architecture what is next - also confirm me the plan i had for the prof asked UI part
+
+---
+
+## Prompt 29
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > ok first lets do hte baseline owrk setp hte next.js fodler lcoall use the root fodler dont nest it
+
+---
+
+## Prompt 30
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > its running locally - fodler stucture is good - now lets see - prof asked for a UI sketcha adn for devlopmetn we will only do one screen - how do you suggest we go for it - also we need to finalise a theem for the web. if we ere doing all out development - i normally use tanstack query adn createa reauslt api client mainaa service and hookes fodler adn reuasable componete and serve the data. as we are doign only one page how shdul we go on abou tit
+
+---
+
+## Prompt 31
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > give me our suggestip for the UI sketch what tools do you suggest we sue and where you cna direclty help me .excalidraw or figma ( note: we cna connext via mcp ) or on the broser i can log you in on my figma ) suggest few approach for theme as this is for an interview and we ahve the requremnts shread by prof based onthe type of website suggest the theme and we would finalise
+
+---
+
+## Prompt 32
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > for clarificatoin he asked 1. i ui do develop and 2. skectch full or also one screen ?
+
+---
+
+## Prompt 33
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > go for it
+
+---
+
+## Prompt 34
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > ok lets go for the acutal one UI he asked to develop and test ( i will do functinonal test dont write jest test cases for htis normal U`I ) instead setup the baseline and wheer applcianleb if on that UI bit we need data validation we will add them there  ). Give me your three propose on whihc UI interface we should develop
+
+---
+
+## Prompt 35
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > go for 1
+
+---
+
+## Prompt 36
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > /Users/alnayeem01/Desktop/projects/pike-textiles/src/data  can we organise them to look liek they are coming form api calls- for better presenation to prof
+
+---
+
+## Prompt 37
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > /Users/alnayeem01/Desktop/projects/pike-textiles/src/components/quote-desk.tsx  use more reusable componesnt for later mantensy and matanabiility
+
+---
+
+## Prompt 38
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > one last fix is - fix the resonisve ness to enure it is resposnive onall kidn of screen - mobile responsive enss is also a priority
+
+---
+
+## Prompt 39
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > on the compoent level use arrow fucniotn only and FC componentes
+
+---
+
+## Prompt 40
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > ok one UI is done i have done a functional test as well. what other deliveranlt left to work on
