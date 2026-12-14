@@ -95,15 +95,17 @@ export const QuoteDesk: FC = () => {
       </header>
 
       <main className="mx-auto grid w-full max-w-6xl gap-4 px-[max(1rem,env(safe-area-inset-left))] pt-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:gap-6 sm:pt-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <JobForm
-          options={options}
-          values={job}
-          invalidFields={invalidFields}
-          canIssue={Boolean(quote?.canIssue)}
-          issued={Boolean(activeIssue)}
-          onChange={updateJob}
-          onSubmit={issueQuote}
-        />
+        <div className="min-w-0 md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] md:self-start md:overflow-y-auto md:overscroll-y-contain">
+          <JobForm
+            options={options}
+            values={job}
+            invalidFields={invalidFields}
+            canIssue={Boolean(quote?.canIssue)}
+            issued={Boolean(activeIssue)}
+            onChange={updateJob}
+            onSubmit={issueQuote}
+          />
+        </div>
 
         <section className="min-w-0 space-y-4" aria-live="polite">
           <ChecksPanel ready={Boolean(quote)} errors={errors} warnings={warnings} />

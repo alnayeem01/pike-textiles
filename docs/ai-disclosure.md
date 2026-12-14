@@ -391,3 +391,12 @@ This document records all user prompts given to the AI coding assistant througho
 - **Tool:** Grok CLI + VS Code
 - **Prompt:**
   > ok one UI is done i have done a functional test as well. what other deliveranlt left to work on
+
+---
+
+## Prompt 41
+
+- **Date:** 2026-12-14
+- **Tool:** Grok CLI + VS Code
+- **Prompt:**
+  > the left picekr make it scrollabel will give better UX
